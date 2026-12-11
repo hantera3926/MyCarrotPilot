@@ -186,6 +186,8 @@ At a 60 km/h target (about 16.7 m/s), 6 seconds is about 100 m and 10 seconds is
 
 ### `AutoNaviSpeedDecelRate`
 
+Stock and external navigation cameras and bumps use the configured rate and completion margin directly. No fixed two-second lead or 80% rate scaling is added.
+
 The catalog default and initial Params value are both `120`, corresponding to `1.20 m/s²`. Updating the software does not change an existing saved setting.
 
 The stored value is multiplied by `0.01 m/s²` to calculate the approach curve for cameras and speed bumps:
@@ -335,6 +337,8 @@ In mode 2, route-turn speed enters only when turn distance is roughly between -5
 > Mode `0` does not disable every model-derived speed function. `ApplyModelSpeed` changes cruise set speed separately.
 
 ### `MapTurnSpeedFactor`
+
+Navigation-polyline turn speeds preview the distance traveled in about five seconds at the current speed. The lowest limit between the current point and that position is retained, so a long curve cannot consume this extra margin and a faster point beyond the exit cannot release the current curve early. Short valid routes limit the preview; actual braking is not guaranteed to begin exactly five seconds earlier. This fixed lead applies only to the route-turn candidate, not camera, bump or stock CAN curve calculations. There is no separate time setting.
 
     route-turn candidate = route speed × factor / 100
 
