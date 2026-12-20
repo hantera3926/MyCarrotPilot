@@ -1,28 +1,21 @@
 {
-  "name": "V4.1.1",
-  "id": "98858280bd85",
+  "name": "V4.1.3",
+  "id": "3aa00cb6b93d",
   "date": "2026-12-20",
-  "summary": "V4.1.0 retrained with last week's takeovers added. Drives about the same.",
+  "summary": "Side view now trained from the fleet stage. Adds this morning's first drive.",
   "sections": [
     {
       "title": "better",
       "items": [
-        "Turn-in peaks smaller in tests",
-        "Newer roads steer slightly closer"
-      ]
-    },
-    {
-      "title": "worse",
-      "items": [
-        "Lead and light accel a bit off"
+        "Turn error a bit lower in tests"
       ]
     },
     {
       "title": "watch for",
       "items": [
-        "Blinker lane moves rarely start",
-        "Too much wheel from a stop",
-        "Holds lock late on turn exits",
+        "Does not stop for walkers in sim",
+        "Waits long when cross cars come",
+        "Highway: speed sag, lane drift?",
         "Tell me: stops, gaps, lag alerts"
       ]
     }

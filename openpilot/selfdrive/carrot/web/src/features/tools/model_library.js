@@ -7,10 +7,9 @@ const EN = {
   change: "Change model", close: "Close", pending_apply: "Apply after restart",
   current: "This boot", next: "Next boot", saved: "Saved. Reboot comma and Jetson to apply.",
   noo: "NOO supported", no_noo: "NOO not supported", shared: "N16 Nav, K-model Nav and Springbock NOO v8 support navigation inputs. The v8 model requires Jetson. An eGPU uses standard Springbock.",
-  px_changes: "Changes from V4.1.0",
-  px_better: "Better in upstream tests · Smaller steering peaks entering turns and slightly closer steering on newer routes.",
-  px_worse: "Worse · Acceleration differs more from the driver near leads and traffic lights.",
-  px_watch: "Watch for · Lane changes with the blinker may not start. Steering can be excessive from a stop and unwind late after turns.",
+  px_changes: "Changes from V4.1.2",
+  px_summary: "Training now includes side views at the fleet stage and more driver takeovers. Upstream tests showed slightly lower turning error. The optional horn prediction is visual only and off by default.",
+  px_watch: "Watch for · The simulation showed no stop for pedestrians. Watch for long waits for cross traffic and possible speed loss or lane drift on highways.",
   v8_warning: "⚠ Caution", v8_confirm: "Experimental Jetson model. Steering and acceleration may change. Road performance is unverified. Select only while parked.",
 
 };
@@ -107,8 +106,8 @@ export function renderLibrary(library, force = false) {
   editor.append(label, text("p", t("shared")));
   if ([library.selected, library.effective].some(id => id === V8_ID || id === "springbock")) {
     const card = document.createElement("details");
-    card.append(text("summary", "Jetson Parallax V4.1.1 · 98858280bd85 · " + t("px_changes")),
-      text("p", t("px_better")), text("p", t("px_worse")));
+    card.append(text("summary", "Jetson Parallax V4.1.3 · 3aa00cb6b93d · " + t("px_changes")),
+      text("p", t("px_summary")));
     editor.append(card, text("p", t("px_watch")));
   }
   if (library.selected === V8_ID || library.effective === V8_ID) {
